@@ -97,6 +97,23 @@
     --editable-padding: 0.45em 0.7em;
   }
 }
+/* The add-release strip hangs off the bottom of the name box like a tab. */
+.release-add {
+  background: var(--surface-2);
+  border-top: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 0 0 10px 10px;
+  padding: 0.1em 0.5em;
+  font-size: var(--pos-add, 0.8rem);
+  color: var(--accent);
+  opacity: 0.8;
+  --editable-padding: 0.35em 0.3em;
+
+  &:hover,
+  &:focus-within {
+    opacity: 1;
+  }
+}
+
 .proposed {
   color: var(--muted);
   font-size: var(--pos-hint, 0.8rem);

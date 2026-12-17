@@ -50,7 +50,7 @@
     <div
       class="name-block editable"
       [class]="'editable status-' + p.status"
-      [class.joined-top]="!!pos().release"
+      [class.joined-top]="!pos().releaseOnly"
       [title]="statusLabel(p.status)"
     >
       <app-editable-text
@@ -61,7 +61,7 @@
       <app-status-pill [status]="p.status" (change)="setStatus($event)" />
     </div>
   } @else {
-    <div class="name-block empty editable" [class.joined-top]="!!pos().release">
+    <div class="name-block empty editable" [class.joined-top]="!pos().releaseOnly">
       <app-editable-text
         value=""
         placeholder="Add a name"
@@ -89,6 +89,17 @@
       [status]="r.status"
       [options]="releaseStatuses"
       (change)="setReleaseStatus($event)"
+    />
+  </div>
+}
+
+@if (!pos().release && !pos().releaseOnly) {
+  <div class="release-add">
+    <app-editable-text
+      value=""
+      placeholder="+ Add release from this calling"
+      [label]="'Add a release from ' + pos().title"
+      (commit)="addRelease($event)"
     />
   </div>
 }
@@ -133,16 +144,6 @@
         placeholder="+ Add name for consideration"
         [label]="'Add another name for ' + pos().title"
         (commit)="add($event)"
-      />
-    </li>
-  }
-  @if (!pos().release && !pos().releaseOnly) {
-    <li class="add">
-      <app-editable-text
-        value=""
-        placeholder="+ Add release from this calling"
-        [label]="'Add a release from ' + pos().title"
-        (commit)="addRelease($event)"
       />
     </li>
   }

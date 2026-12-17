@@ -7,6 +7,11 @@
   line-height: 1.2;
 }
 
+/* While its menu is open, the pill must sit above every other pill and box on the page. */
+:host(.open) {
+  z-index: 40;
+}
+
 .pill {
   all: unset;
   cursor: pointer;

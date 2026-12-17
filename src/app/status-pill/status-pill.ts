@@ -12,6 +12,7 @@ export interface PillOption {
   templateUrl: './status-pill.html',
   styleUrl: './status-pill.scss',
   host: {
+    '[class.open]': 'open()',
     '(document:click)': 'onDocumentClick($event)',
     '(document:keydown.escape)': 'open.set(false)',
   },
